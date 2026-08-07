@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://dhruvii.vercel.app/sitemap.xml',
+    sitemap: 'https://dhruvii.dev/sitemap.xml',
   };
 }

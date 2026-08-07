@@ -9,7 +9,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://dhruvii.vercel.app'),
+  metadataBase: new URL('https://dhruvii.dev'),
   title: 'Dhruv Sharma (Dhruvii) | AI Engineer & Automation Architect',
   description: 'Enterprise AI Systems, Custom RAG Architectures, and Autonomous LLM Integrations by Dhruv Sharma (Dhruvii).',
   keywords: [
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     'Machine Learning',
     'Fullstack AI'
   ],
-  authors: [{ name: 'Dhruv Sharma (Dhruvii)', url: 'https://dhruvii.vercel.app' }],
+  authors: [{ name: 'Dhruv Sharma (Dhruvii)', url: 'https://dhruvii.dev' }],
   creator: 'Dhruv Sharma (Dhruvii)',
   publisher: 'Dhruvii',
   robots: {
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://dhruvii.vercel.app',
+    url: 'https://dhruvii.dev',
     title: 'Dhruv Sharma (Dhruvii) | AI Engineer & Automation Architect',
     description: 'Enterprise AI Systems, Custom RAG Architectures, and Autonomous LLM Integrations by Dhruv Sharma (Dhruvii).',
     siteName: 'Dhruvii',
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     description: 'Enterprise AI Systems & Custom RAG Architectures by Dhruv Sharma (Dhruvii).',
   },
   alternates: {
-    canonical: 'https://dhruvii.vercel.app',
+    canonical: 'https://dhruvii.dev',
   },
 };
 
@@ -61,10 +61,10 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Person',
-      '@id': 'https://dhruvii.vercel.app/#person',
+      '@id': 'https://dhruvii.dev/#person',
       'name': 'Dhruv Sharma',
       'alternateName': 'Dhruvii',
-      'url': 'https://dhruvii.vercel.app',
+      'url': 'https://dhruvii.dev',
       'jobTitle': 'AI Engineer & Automation Architect',
       'sameAs': [
         'https://github.com/dhruvsharma-0713',
@@ -82,10 +82,10 @@ const jsonLd = {
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://dhruvii.vercel.app/#website',
-      'url': 'https://dhruvii.vercel.app',
+      '@id': 'https://dhruvii.dev/#website',
+      'url': 'https://dhruvii.dev',
       'name': 'Dhruvii | AI Engineer Portfolio',
-      'publisher': { '@id': 'https://dhruvii.vercel.app/#person' }
+      'publisher': { '@id': 'https://dhruvii.dev/#person' }
     }
   ]
 };
@@ -108,4 +108,4 @@ export default function RootLayout({
       </body>
     </html>
   );
-}
+}
