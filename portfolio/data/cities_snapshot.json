@@ -1,0 +1,55 @@
+{
+ "fetched_at": "2026-12-14",
+ "rows": [
+  {
+   "city": "Jakarta",
+   "country": "Indonesia",
+   "population": 41913860
+  },
+  {
+   "city": "Dhaka",
+   "country": "Bangladesh",
+   "population": 36585479
+  },
+  {
+   "city": "Tokyo",
+   "country": "Japan",
+   "population": 33412512
+  },
+  {
+   "city": "Delhi",
+   "country": "India",
+   "population": 30222405
+  },
+  {
+   "city": "Shanghai",
+   "country": "China",
+   "population": 29558908
+  },
+  {
+   "city": "Guangzhou",
+   "country": "China",
+   "population": 27563372
+  },
+  {
+   "city": "Cairo",
+   "country": "Egypt",
+   "population": 25566102
+  },
+  {
+   "city": "Manila",
+   "country": "Philippines",
+   "population": 24735305
+  },
+  {
+   "city": "Kolkata",
+   "country": "India",
+   "population": 22549738
+  },
+  {
+   "city": "Seoul",
+   "country": "South Korea",
+   "population": 22490482
+  }
+ ]
+}

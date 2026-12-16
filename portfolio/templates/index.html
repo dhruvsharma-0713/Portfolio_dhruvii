@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% from "previews.html" import preview %}
+{% block main %}
+<section class="hero" id="top">
+  <canvas id="net" class="hero-net" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="pill reveal"><span class="dot" aria-hidden="true"></span>{{ c.HERO.kicker }}</p>
+      <h1><span class="h1-name reveal d1">{{ c.NAME }}</span> <span class="h1-alias reveal d2">aka <span class="grad">{{ c.HANDLE }}</span></span></h1>
+      <p class="headline reveal d2">{{ c.HERO.headline_start }}
+        <span class="rotator grad" id="rotator" data-words="{{ c.HERO.rotate | join('|') }}">{{ c.HERO.rotate[0] }}</span></p>
+      <p class="lead reveal d3">{{ c.HERO.blurb }}</p>
+      <div class="actions reveal d3">
+        <a class="btn primary" href="/projects/course-qa#try">Try a live demo {{ icon("right", 18) }}</a>
+        <a class="btn" href="/static/Dhruv_CV.pdf" target="_blank" rel="noopener">{{ icon("doc", 18) }} View CV</a>
+        <a class="btn ghost" href="/static/Dhruv_CV.pdf" download>{{ icon("download", 18) }} Download</a>
+      </div>
+      <p class="social reveal d4">
+        <a href="{{ c.LINKS.github }}" rel="noopener me">{{ icon("code", 18) }} GitHub</a>
+        <a href="{{ c.LINKS.linkedin }}" rel="noopener me">{{ icon("user", 18) }} LinkedIn</a>
+        <a href="{{ c.LINKS.credly }}" rel="noopener me">{{ icon("award", 18) }} Credly</a>
+      </p>
+    </div>
+
+    <div class="hero-visual reveal d2">
+      <div class="portrait-frame">
+        <picture>
+          <source srcset="/static/profile-640.webp" type="image/webp">
+          <img src="/static/profile-640.jpg" width="640" height="800" alt="Portrait of {{ c.NAME }} ({{ c.HANDLE }})" fetchpriority="high">
+        </picture>
+        <span class="portrait-tag"><span class="dot" aria-hidden="true"></span>{{ c.NOW.since }}</span>
+      </div>
+      <figure class="console" aria-label="A short Python session that introduces me">
+        <div class="console-bar" aria-hidden="true"><i></i><i></i><i></i><span>python3</span></div>
+        <pre><code>{% for prompt, line in c.CONSOLE %}<span class="ln{% if not prompt %} out{% endif %}">{% if prompt %}<span class="pr">{{ prompt }}</span>{% endif %}{{ line }}</span>{% endfor %}<span class="ln"><span class="pr">&gt;&gt;&gt; </span><span class="caret"></span></span></code></pre>
+      </figure>
+    </div>
+  </div>
+  <a class="scroll-cue" href="/#now" aria-label="Scroll to what I'm doing now"><span></span></a>
+</section>
+
+<div class="marquee" aria-label="Tools I work with">
+  <div class="marquee-track">
+    {% for t in c.MARQUEE %}<span>{{ t }}</span>{% endfor %}
+    {% for t in c.MARQUEE %}<span aria-hidden="true">{{ t }}</span>{% endfor %}
+  </div>
+</div>
+
+<section id="now" class="section wrap">
+  <header class="sec-head reveal">
+    <p class="eyebrow">01 · Now</p>
+    <h2>What I'm doing now</h2>
+  </header>
+  <div class="bento">
+    <article class="tile tile-role spot reveal">
+      <p class="tile-kicker">{{ icon("brief", 18) }} {{ c.NOW.since }}</p>
+      <h3>{{ c.NOW.role }}</h3>
+      <p class="muted">{{ c.NOW.org }}</p>
+      <p>{{ c.NOW.intro }}</p>
+      <p class="note">{{ c.NOW.note }}</p>
+    </article>
+    {% for ico, title, line in c.NOW.areas %}
+    <article class="tile spot reveal d{{ loop.index0 % 4 + 1 }}">
+      <span class="tile-ico">{{ icon(ico, 22) }}</span>
+      <h3>{{ title }}</h3>
+      <p>{{ line }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="projects" class="section wrap">
+  <header class="sec-head reveal">
+    <p class="eyebrow">02 · Projects</p>
+    <h2>Things I've built</h2>
+    <p class="sec-lead">Most of these run live: open one and try it. Each write-up also says where it falls short.</p>
+  </header>
+  <div class="projects">
+  {% for p in c.PROJECTS if p.featured %}
+    <article class="proj spot reveal{% if loop.first %} proj-feature{% endif %}">
+      {% if p.demo_kind in previews %}{{ preview(p.demo_kind, previews[p.demo_kind]) }}{% endif %}
+      <p class="proj-top">
+        <span class="proj-num">0{{ loop.index }}</span>
+        {% if p.demo_kind %}<span class="live"><span class="dot" aria-hidden="true"></span>Live demo</span>{% endif %}
+      </p>
+      <h3><a href="/projects/{{ p.slug }}">{{ p.title }}</a></h3>
+      <p class="proj-tag">{{ p.tagline }}</p>
+      <ol class="flow" aria-label="Pipeline">{% for s in p.flow %}<li>{{ s }}</li>{% endfor %}</ol>
+      <p class="tags">{% for s in p.stack %}<span>{{ s }}</span>{% endfor %}</p>
+      <p class="proj-links">
+        <a class="link-arrow" href="/projects/{{ p.slug }}">{{ "Try it" if p.demo_kind else "Read the write-up" }} {{ icon("right", 16) }}</a>
+        {% if p.repo %}<a class="link-arrow" href="{{ p.repo }}" rel="noopener">Code {{ icon("arrow", 16) }}</a>{% endif %}
+      </p>
+    </article>
+  {% endfor %}
+  </div>
+
+  <h3 class="more-head reveal">More projects</h3>
+  <div class="more">
+  {% for p in c.PROJECTS if not p.featured %}
+    <a class="mini spot reveal d{{ loop.index0 % 4 + 1 }}" href="/projects/{{ p.slug }}">
+      <span class="mini-top">
+        <span class="mini-stack">{{ p.stack[:2] | join(" · ") }}</span>
+        {% if p.demo_kind %}<span class="live"><span class="dot" aria-hidden="true"></span>Live</span>{% endif %}
+      </span>
+      <span class="mini-title">{{ p.title }}</span>
+      <span class="mini-tag">{{ p.tagline }}</span>
+      <span class="mini-go">{{ icon("arrow", 18) }}</span>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+
+<section id="about" class="section wrap">
+  <header class="sec-head reveal">
+    <p class="eyebrow">03 · About</p>
+    <h2>A little more about me</h2>
+  </header>
+  <div class="about">
+    <div class="about-text reveal">
+      {% for para in c.ABOUT %}<p>{{ para }}</p>{% endfor %}
+      <div class="skills">
+      {% for group, items in c.SKILLS.items() %}
+        <div class="skill-group">
+          <h3>{{ group }}</h3>
+          <p class="tags">{% for s in items %}<span>{{ s }}</span>{% endfor %}</p>
+        </div>
+      {% endfor %}
+      </div>
+    </div>
+    <ol class="timeline reveal d2" aria-label="Experience and education">
+      {% for when, what, where in c.TIMELINE %}
+      <li>
+        <span class="tl-dot" aria-hidden="true">{{ icon("brief" if loop.first else "cap", 16) }}</span>
+        <p class="tl-when">{{ when }}</p>
+        <h3>{{ what }}</h3>
+        <p class="muted">{{ where }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section id="credentials" class="section wrap">
+  <header class="sec-head reveal">
+    <p class="eyebrow">04 · Credentials</p>
+    <h2>Certificates and job simulations</h2>
+    <p class="sec-lead">Forage items are self-paced job simulations, not employment. Each one opens the PDF.</p>
+  </header>
+  <ul class="certs">
+  {% for issuer, title, kind, file in c.CREDENTIALS %}
+    <li class="reveal d{{ loop.index0 % 4 + 1 }}">
+      <a class="cert spot" href="/static/certificates/{{ file }}" target="_blank" rel="noopener">
+        <span class="cert-mark" aria-hidden="true">{{ issuer[0] }}</span>
+        <span class="cert-text"><span class="cert-issuer">{{ issuer }} · {{ kind }}</span><span class="cert-title">{{ title }}</span></span>
+        <span class="cert-go">{{ icon("arrow", 18) }}<span class="sr">(PDF)</span></span>
+      </a>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+
+<section id="contact" class="section wrap">
+  <div class="contact spot reveal">
+    <div class="aurora small" aria-hidden="true"><span></span><span></span></div>
+    <p class="eyebrow">05 · Contact</p>
+    <h2>Let's talk Python, data and <span class="grad">healthcare operations</span>.</h2>
+    <p class="sec-lead">Email or LinkedIn is the best way to reach me.</p>
+    <div class="actions center">
+      <a id="email-link" class="btn primary big" href="#" data-u="{{ c.EMAIL_USER }}" data-h="{{ c.EMAIL_HOST }}">
+        {{ icon("mail", 20) }} <span class="at-text">{{ c.EMAIL_USER }} [at] {{ c.EMAIL_HOST }}</span></a>
+      <a class="btn big" href="{{ c.LINKS.linkedin }}" rel="noopener me">{{ icon("user", 20) }} LinkedIn</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

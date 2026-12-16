@@ -1,0 +1,15 @@
+{% from "icons.html" import icon %}
+<div class="term reveal">
+  <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>course-qa · bm25 + llama-3.3-70b</span></div>
+  <div class="term-body">
+    <form id="ask-form" class="ask" autocomplete="off">
+      <label for="q" class="sr">Your question</label>
+      <span class="ask-ico" aria-hidden="true">{{ icon("search", 18) }}</span>
+      <input id="q" name="q" type="text" maxlength="200" placeholder="Which video explains the CSS box model?" required>
+      <button class="btn primary" type="submit">Ask</button>
+    </form>
+    <p class="samples">{% for s in c.DEMO.samples %}<button type="button" class="chip" data-q="{{ s }}">{{ s }}</button>{% endfor %}</p>
+    <div id="ask-out" class="ask-out" aria-live="polite"><p class="muted">Answers show up here, with the video and timestamp to watch.</p></div>
+  </div>
+</div>
+<p class="fine reveal">Keyword (BM25) search over a course transcript, then Llama 3.3 70B on Groq writes the answer from the passages it finds. It is not vector search, and it only knows HTML and CSS. {{ c.DEMO.note }}</p>

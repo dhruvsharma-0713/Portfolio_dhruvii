@@ -1,0 +1,11 @@
+-r requirements.txt
+pytest
+uvicorn
+pillow
+
+# offline data builders in tools/ only, never imported by the live site
+pandas
+scikit-learn
+openpyxl
+lxml
+matplotlib

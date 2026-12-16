@@ -1,0 +1,30 @@
+{# KV-Engine playground. Needs JS to talk to /api/kv; without it, a sample session is shown. #}
+<div class="term kv reveal" id="kv">
+  <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>kv-engine · 127.0.0.1:1234</span></div>
+  <div class="kv-grid">
+    <div class="kv-main">
+      <div class="kv-log" id="kv-log" aria-live="polite">
+        <p class="kv-hint">Type a command, or click one below. Your store lives in this tab.</p>
+        <noscript>
+          <p class="kv-line"><span class="kv-pr">127.0.0.1:1234&gt;</span> SET city Delhi</p><p class="kv-out">OK</p>
+          <p class="kv-line"><span class="kv-pr">127.0.0.1:1234&gt;</span> INCR visits</p><p class="kv-out">(integer) 1</p>
+          <p class="kv-hint">This playground needs JavaScript to send commands to the server.</p>
+        </noscript>
+      </div>
+      <form class="kv-form" id="kv-form" autocomplete="off">
+        <label for="kv-in" class="kv-pr">127.0.0.1:1234&gt;</label>
+        <input id="kv-in" type="text" maxlength="200" spellcheck="false" autocapitalize="off" placeholder="SET name Dhruv">
+        <button class="btn primary" type="submit">Run</button>
+      </form>
+      <p class="samples">{% for e in demo.examples %}<button type="button" class="chip mono" data-kv="{{ e }}">{{ e }}</button>{% endfor %}</p>
+      <label class="toggle"><input type="checkbox" id="kv-raw"> Show the raw RESP reply</label>
+    </div>
+    <aside class="kv-side">
+      <p class="eyebrow">Keys in store <span id="kv-count">0</span></p>
+      <table class="kv-table"><thead><tr><th>key</th><th>value</th><th>expires</th></tr></thead>
+        <tbody id="kv-keys"><tr><td colspan="3" class="muted">empty</td></tr></tbody></table>
+      <button class="btn ghost small" type="button" id="kv-reset">Reset store</button>
+    </aside>
+  </div>
+</div>
+<p class="fine reveal">The command handlers are the ones from <a href="https://github.com/dhruvsharma-0713/kv-engine" rel="noopener">kv_server.py</a>, run without the socket and the log file. Use ↑ and ↓ for command history.</p>

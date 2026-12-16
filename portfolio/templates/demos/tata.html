@@ -1,0 +1,51 @@
+{% from "charts.html" import hbars %}
+{% set d = demo.data %}
+<div class="lab reveal" id="tata">
+  <div class="tiles four">
+    <div class="tile-stat"><span class="ts-label">Customers</span><span class="ts-value">{{ d.rows }}</span><span class="ts-note">synthetic dataset</span></div>
+    <div class="tile-stat"><span class="ts-label">Delinquent</span><span class="ts-value">{{ d.delinquent }}</span><span class="ts-note">{{ d.base_rate | pct }} of accounts</span></div>
+    <div class="tile-stat"><span class="ts-label">Missing values</span><span class="ts-value">{{ d.missing.values() | sum }}</span><span class="ts-note">income, credit score, loan balance</span></div>
+    <div class="tile-stat"><span class="ts-label">Best test AUC</span><span class="ts-value">{{ "%.2f" | format(d.models | map(attribute="auc") | max) }}</span><span class="ts-note">0.50 is a coin toss</span></div>
+  </div>
+
+  <div class="lab-grid wide-left">
+    <div class="panel">
+      <p class="eyebrow">1 · Explore the data</p>
+      <div class="tabs" role="tablist" aria-label="Group customers by">
+        {% for name in demo.features %}<button type="button" role="tab" class="tab{% if loop.first %} on{% endif %}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-feature="{{ name }}">{{ name }}</button>{% endfor %}
+      </div>
+      {% for name, chart in demo.features.items() %}
+      <figure class="tata-fig{% if loop.first %} on{% endif %}" data-feature="{{ name }}" role="tabpanel">
+        <figcaption>Delinquency rate by {{ name | lower }}</figcaption>
+        {{ hbars(chart, "Delinquency rate by " ~ name) }}
+      </figure>
+      {% endfor %}
+      <p class="fine">Hover a bar for the group size. The dashed line is the rate across all customers. Most groups sit close to it, and the ones that don't are small.</p>
+    </div>
+
+    <div class="panel">
+      <p class="eyebrow">2 · How the models did</p>
+      <table class="models">
+        <thead><tr><th scope="col">Model</th><th scope="col">AUC</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
+        <tbody>{% for mdl in d.models %}
+          <tr><th scope="row">{{ mdl.name }}</th><td>{{ "%.2f" | format(mdl.auc) }}</td><td>{{ "%.2f" | format(mdl.precision) }}</td><td>{{ "%.2f" | format(mdl.recall) }}</td></tr>
+        {% endfor %}</tbody>
+      </table>
+      <p class="fine">On a test set of {{ d.test_rows }} customers, {{ d.test_delinquent }} of them delinquent. Precision and recall are for the delinquent class. Copied from the notebook outputs.</p>
+      <div class="verdict">
+        <p class="eyebrow">3 · So what I recommended</p>
+        <p>Nothing here beats chance, so a model would be guessing. Start with clear rules from the EDA, record what happens with every account, and train a model once there's enough real labelled data.</p>
+      </div>
+    </div>
+  </div>
+
+  <details class="data-table">
+    <summary>Show all groups as a table</summary>
+    <table>
+      <thead><tr><th scope="col">Feature</th><th scope="col">Group</th><th scope="col">Customers</th><th scope="col">Delinquent</th></tr></thead>
+      <tbody>{% for name, groups in d.features.items() %}{% for g in groups %}
+        <tr><td>{{ name }}</td><td>{{ g.group }}</td><td>{{ g.n }}</td><td>{{ g.rate | pct }}</td></tr>
+      {% endfor %}{% endfor %}</tbody>
+    </table>
+  </details>
+</div>

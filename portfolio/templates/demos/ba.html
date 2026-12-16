@@ -1,0 +1,58 @@
+{% from "charts.html" import hbars, roc %}
+{% set m = demo.model %}{% set at = demo.at %}
+<div class="lab reveal" id="ba-lab" data-m='{{ demo.matrix_js | tojson }}'
+     data-pad="{{ demo.roc.pad }}" data-inner="{{ demo.roc.inner }}" data-size="{{ demo.roc.size }}">
+  <div class="lab-grid">
+    <div class="panel">
+      <p class="eyebrow">1 · Pick a cut-off</p>
+      <label class="slider-label" for="ba-t">Call it a booking when the model is more than
+        <output id="ba-t-out" for="ba-t">{{ "%.2f" | format(at.t) }}</output> sure</label>
+      <input class="slider" id="ba-t" type="range" min="0" max="99" step="1" value="50">
+      <p class="fine">Test set: {{ "{:,}".format(m.test_size) }} bookings, {{ "{:,}".format(m.positives) }} of them completed ({{ demo.base_rate | pct }}). The notebook used 0.50.</p>
+
+      <div class="tiles">
+        <div class="tile-stat"><span class="ts-label">Precision</span><span class="ts-value" id="ba-precision">{{ at.precision | pct }}</span><span class="ts-note">of flagged bookings really complete</span></div>
+        <div class="tile-stat"><span class="ts-label">Recall</span><span class="ts-value" id="ba-recall">{{ at.recall | pct }}</span><span class="ts-note">of completed bookings get flagged</span></div>
+        <div class="tile-stat"><span class="ts-label">F1</span><span class="ts-value" id="ba-f1">{{ "%.3f" | format(at.f1) }}</span><span class="ts-note">balance of the two</span></div>
+        <div class="tile-stat"><span class="ts-label">Accuracy</span><span class="ts-value" id="ba-accuracy">{{ at.accuracy | pct }}</span><span class="ts-note">always saying "no" gets {{ (1 - demo.base_rate) | pct }}</span></div>
+      </div>
+
+      <table class="matrix" aria-label="Confusion matrix at the chosen threshold">
+        <thead><tr><td></td><th scope="col">Predicted no</th><th scope="col">Predicted yes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Actually no</th><td id="ba-tn">{{ "{:,}".format(at.tn) }}</td><td class="bad" id="ba-fp">{{ "{:,}".format(at.fp) }}</td></tr>
+          <tr><th scope="row">Actually yes</th><td class="bad" id="ba-fn">{{ "{:,}".format(at.fn) }}</td><td class="good" id="ba-tp">{{ "{:,}".format(at.tp) }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <p class="eyebrow">2 · The trade-off</p>
+      {{ roc(demo.roc, demo.point, m.auc) }}
+      <p class="fine">The dot is your cut-off. Area under the curve: <strong>{{ "%.3f" | format(m.auc) }}</strong>. I computed this for this page; the notebook only reported accuracy.</p>
+    </div>
+  </div>
+
+  <div class="lab-grid">
+    <div class="panel">
+      <p class="eyebrow">3 · What the model leans on</p>
+      {{ hbars(demo.importance, "Top 10 features by Random Forest importance") }}
+      <p class="fine">Booking lead time, flight hour and length of stay matter most. Same order as the notebook.</p>
+    </div>
+
+    <div class="panel" id="lounge">
+      <p class="eyebrow">4 · Task 1: lounge lookup</p>
+      <div class="selects">
+        <label>Region <select id="lounge-region">{% for r in demo.regions %}<option{% if loop.first %} selected{% endif %}>{{ r }}</option>{% endfor %}</select></label>
+        <label>Departure <select id="lounge-time">{% for t in demo.times %}<option>{{ t }}</option>{% endfor %}</select></label>
+      </div>
+      {% for row, chart in demo.lounges %}
+      <figure class="lounge-fig{% if row.region == demo.regions[0] and row.time == 'Morning' %} on{% endif %}" data-region="{{ row.region }}" data-time="{{ row.time }}">
+        <figcaption>{{ row.region }} · {{ row.route }} · {{ row.time }} · {{ "{:,}".format(row.passengers) }} passengers</figcaption>
+        {{ hbars(chart, "Share of passengers eligible for each lounge, " ~ row.region ~ ", " ~ row.time) }}
+      </figure>
+      {% endfor %}
+      <p class="fine">Share of passengers in each group who qualify for each lounge, from the lookup table I built in Task 1.</p>
+    </div>
+  </div>
+</div>

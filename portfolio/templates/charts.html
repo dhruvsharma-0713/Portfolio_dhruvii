@@ -1,0 +1,37 @@
+{# SVG chart macros. Geometry comes from portfolio/charts.py. #}
+
+{% macro hbars(ch, label, id=None) -%}
+<svg class="chart" {% if id %}id="{{ id }}"{% endif %} viewBox="0 0 {{ ch.width }} {{ ch.height }}" role="img" aria-label="{{ label }}">
+  {%- if ch.ref %}
+  <line class="ch-ref" x1="{{ ch.ref.x }}" x2="{{ ch.ref.x }}" y1="{{ ch.ref.y1 }}" y2="{{ ch.ref.y2 }}"/>
+  <text class="ch-ref-label" x="{{ ch.ref.x }}" y="14" text-anchor="middle">{{ ch.ref.name }}</text>
+  {%- endif %}
+  {%- for b in ch.bars %}
+  <g class="ch-row" data-tip="{{ b.tip }}" tabindex="0">
+    <title>{{ b.tip }}</title>
+    <rect class="ch-hit" x="0" y="{{ b.row_y }}" width="{{ ch.width }}" height="{{ b.row_h }}"/>
+    <text class="ch-label" x="{{ ch.x0 - 12 }}" y="{{ b.text_y }}" text-anchor="end">{{ b.label }}</text>
+    <path class="ch-bar" d="{{ b.path }}"/>
+    <text class="ch-value" x="{{ b.value_x }}" y="{{ b.text_y }}">{{ b.value }}</text>
+  </g>
+  {%- endfor %}
+</svg>
+{%- endmacro %}
+
+{% macro roc(r, point, auc) -%}
+<svg class="chart roc" id="roc" viewBox="0 0 {{ r.size }} {{ r.size }}" role="img"
+     aria-label="ROC curve of the booking model, area under the curve {{ auc }}">
+  {%- for t in r.ticks %}
+  <line class="ch-grid" x1="{{ r.pad }}" x2="{{ r.size - r.pad }}" y1="{{ t.y }}" y2="{{ t.y }}"/>
+  <text class="ch-tick" x="{{ r.pad - 8 }}" y="{{ t.y + 4 }}" text-anchor="end">{{ t.label }}</text>
+  <text class="ch-tick" x="{{ t.x }}" y="{{ r.size - r.pad + 16 }}" text-anchor="middle">{{ t.label }}</text>
+  {%- endfor %}
+  <line class="ch-ref" x1="{{ r.diag[0][0] }}" y1="{{ r.diag[0][1] }}" x2="{{ r.diag[1][0] }}" y2="{{ r.diag[1][1] }}"/>
+  <text class="ch-ref-label" x="{{ r.diag_label[0] }}" y="{{ r.diag_label[1] }}" text-anchor="end">random guess</text>
+  <path class="ch-area" d="{{ r.area }}"/>
+  <path class="ch-line" d="{{ r.line }}"/>
+  <circle class="ch-dot" id="roc-dot" cx="{{ point[0] }}" cy="{{ point[1] }}" r="6"/>
+  <text class="ch-axis" x="{{ r.size / 2 }}" y="{{ r.size - 4 }}" text-anchor="middle">false positive rate</text>
+  <text class="ch-axis" x="12" y="{{ r.size / 2 }}" text-anchor="middle" transform="rotate(-90 12 {{ r.size / 2 }})">true positive rate</text>
+</svg>
+{%- endmacro %}

@@ -1,4 +1,21 @@
-.env*.local
+# secrets
 .env
+.env.*
+.env*.local
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# leftovers from the old Next.js version
 .next/
 node_modules/
+
+# local only
+.vercel/
+tests/confidential_terms.txt
+
+# raw datasets downloaded by tools/ (only the small derived JSON is committed)
+tools/.cache/

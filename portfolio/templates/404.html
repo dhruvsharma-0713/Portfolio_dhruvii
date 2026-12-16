@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Page not found | {{ c.NAME }} ({{ c.HANDLE }}){% endblock %}
+{% block main %}
+<section class="page-hero lost">
+  <div class="aurora" aria-hidden="true"><span></span><span></span></div>
+  <div class="wrap">
+    <p class="lost-code grad" aria-hidden="true">404</p>
+    <h1>Page not found</h1>
+    <p class="lead">That page doesn't exist, or it moved.</p>
+    <p class="actions center"><a class="btn primary" href="/">Back to the homepage</a></p>
+  </div>
+</section>
+{% endblock %}

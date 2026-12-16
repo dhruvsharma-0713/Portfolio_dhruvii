@@ -1,0 +1,38 @@
+{# Small animated previews for the featured project cards. They are decoration
+   (aria-hidden); without JS or with reduced motion they show the finished state. #}
+{% macro preview(kind, data) %}
+<div class="pv pv-{{ kind }}" aria-hidden="true">
+{% if kind == "qa" %}
+  <p class="pv-ask"><span class="pv-type">{{ data.question }}</span></p>
+  <div class="pv-hit">
+    <span class="pv-play"></span>
+    <span class="pv-hit-text"><b>Video {{ data.video }} · {{ data.time }}</b><span>{{ data.title }}</span></span>
+    <span class="pv-track"><i></i></span>
+  </div>
+{% elif kind == "kv" %}
+  {% for cmd, reply in data %}
+  <p class="pv-cmd"><span class="pr">&gt;</span> {{ cmd }}</p>
+  <p class="pv-reply">{{ reply }}</p>
+  {% endfor %}
+{% elif kind == "ba" %}
+  <svg viewBox="0 0 {{ data.width }} {{ data.height }}">
+    <line class="pv-axis" x1="{{ data.x0 }}" x2="{{ data.x1 }}" y1="{{ data.y0 }}" y2="{{ data.y0 }}"/>
+    <path class="pv-line a" pathLength="1" d="{{ data.recall }}"/>
+    <path class="pv-line b" pathLength="1" d="{{ data.precision }}"/>
+    <g class="pv-sweep"><line x1="{{ data.mid }}" x2="{{ data.mid }}" y1="10" y2="{{ data.y0 }}"/><circle cx="{{ data.mid }}" cy="{{ data.y0 }}" r="6"/></g>
+    <text x="{{ data.x0 + 34 }}" y="20">recall</text>
+    <text x="{{ data.x1 }}" y="20" text-anchor="end">precision</text>
+    <text x="{{ data.x0 }}" y="{{ data.y0 + 20 }}">cut-off →</text>
+  </svg>
+{% elif kind == "tata" %}
+  <svg viewBox="0 0 {{ data.width }} {{ data.height }}">
+    {% for b in data.bars %}
+    <path class="pv-bar n{{ loop.index }}" d="{{ b.d }}"/>
+    <text x="{{ b.cx }}" y="{{ data.y0 + 18 }}" text-anchor="middle">{{ b.label }}</text>
+    {% endfor %}
+    <line class="pv-ref" x1="{{ data.x0 }}" x2="{{ data.x1 }}" y1="{{ data.ref }}" y2="{{ data.ref }}"/>
+    <text x="{{ data.x0 }}" y="16">missed payments vs delinquency</text>
+  </svg>
+{% endif %}
+</div>
+{% endmacro %}

@@ -1,0 +1,29 @@
+{% from "charts.html" import hbars %}
+{% from "icons.html" import icon %}
+{% set r = demo.result %}
+<div class="lab reveal" id="cities">
+  <div class="lab-grid wide-left">
+    <div class="panel">
+      <div class="panel-head">
+        <p class="eyebrow">Top 10 cities by population (UN estimate)</p>
+        <p class="source-tag" id="cities-source">{% if r.source == "live" %}live run · {{ r.fetched_at }}{% else %}saved snapshot · {{ r.fetched_at }}{% endif %}</p>
+      </div>
+      <div id="cities-chart">{{ hbars(demo.chart, "Top 10 most populous cities") }}</div>
+    </div>
+    <div class="panel">
+      <p class="eyebrow">Run the pipeline</p>
+      <p>Fetches the Wikipedia page now, finds the table, cleans the numbers and redraws the chart.</p>
+      <button class="btn primary" type="button" id="cities-run">{{ icon("bolt", 18) }} Run it live</button>
+      <pre class="log" id="cities-log" aria-live="polite">{% for line in r.get("log", ["Showing the saved snapshot. Press the button for a live run."]) %}{{ line }}
+{% endfor %}</pre>
+      <p class="fine">Live results are cached for a day, and a fresh run happens at most every 10 minutes, to be polite to Wikipedia.</p>
+    </div>
+  </div>
+  <details class="data-table">
+    <summary>Show as a table</summary>
+    <table>
+      <thead><tr><th scope="col">#</th><th scope="col">City</th><th scope="col">Country</th><th scope="col">Population</th></tr></thead>
+      <tbody id="cities-rows">{% for row in r.rows %}<tr><td>{{ loop.index }}</td><td>{{ row.city }}</td><td>{{ row.country }}</td><td>{{ "{:,}".format(row.population) }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </details>
+</div>

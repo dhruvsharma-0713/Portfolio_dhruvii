@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block title %}{{ project.title }} | {{ c.NAME }} ({{ c.HANDLE }}){% endblock %}
+{% block desc %}{{ project.tagline }} A project by {{ c.NAME }} ({{ c.HANDLE }}).{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block scripts %}{% if project.demo_kind %}<script src="{{ asset('js/demos.js') }}" defer></script>{% endif %}{% endblock %}
+{% block main %}
+<section class="page-hero">
+  <div class="aurora" aria-hidden="true"><span></span><span></span></div>
+  <div class="wrap">
+    <nav class="crumbs reveal" aria-label="Breadcrumb">
+      <a href="/">{{ c.HANDLE }}</a><span aria-hidden="true">/</span><a href="/#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">{{ project.title }}</span>
+    </nav>
+    <h1>{{ project.title }}</h1>
+    <p class="lead reveal d1">{{ project.tagline }}</p>
+    <ol class="flow big reveal d2" aria-label="Pipeline">{% for s in project.flow %}<li>{{ s }}</li>{% endfor %}</ol>
+    <p class="tags reveal d2">{% for s in project.stack %}<span>{{ s }}</span>{% endfor %}</p>
+    <div class="actions reveal d3">
+      {% if project.demo_kind %}<a class="btn primary" href="#try">Try it live {{ icon("right", 18) }}</a>{% endif %}
+      {% if project.repo %}<a class="btn{% if not project.demo_kind %} primary{% endif %}" href="{{ project.repo }}" rel="noopener">{{ icon("code", 18) }} View code on GitHub</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+{% if project.demo_kind %}
+<section class="section wrap demo-section" id="try">
+  <header class="sec-head reveal"><p class="eyebrow">Live demo</p><h2>Try it</h2></header>
+  {% include "demos/" ~ project.demo_kind ~ ".html" %}
+</section>
+{% endif %}
+
+<section class="section wrap">
+  <div class="write-up">
+    <article class="panel reveal">
+      <p class="eyebrow">What it does</p>
+      {% for para in project.summary %}<p>{{ para }}</p>{% endfor %}
+    </article>
+    <article class="panel panel-honest reveal d2">
+      <p class="eyebrow">Limits and honest notes</p>
+      <ul>{% for l in project.limits %}<li>{{ l }}</li>{% endfor %}</ul>
+    </article>
+  </div>
+</section>
+
+<section class="section wrap">
+  <header class="sec-head reveal"><p class="eyebrow">More</p><h2>Other projects</h2></header>
+  <div class="more three">
+  {% for p in others %}
+    <a class="mini spot reveal" href="/projects/{{ p.slug }}">
+      <span class="mini-top">
+        <span class="mini-stack">{{ p.stack[:2] | join(" · ") }}</span>
+        {% if p.demo_kind %}<span class="live"><span class="dot" aria-hidden="true"></span>Live</span>{% endif %}
+      </span>
+      <span class="mini-title">{{ p.title }}</span>
+      <span class="mini-tag">{{ p.tagline }}</span>
+      <span class="mini-go">{{ icon("arrow", 18) }}</span>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}
